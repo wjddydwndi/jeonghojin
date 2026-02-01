@@ -1,18 +1,18 @@
 # 정호진 (Jung Hojin)
 
-> Backend Engineer | Remittance / FinTech | Java · Spring Boot · MariaDB · Redis
+> Backend Engineer | Remittance / FinTech | Java · Spring Boot · MariaDB(Galera) · Redis
 
 ---
 
 ## 👤 Profile
-- **Year of Birth**: 1992  
-- **Gender**: 남성  
-- **Contact**: 010-8575-7147  
+- **Year of Birth**: 1992
+- **Gender**: 남성
+- **Contact**: 010-8575-7147
 
 ---
 
 ## 🎓 Education
-- **한국방송통신대학교** | 컴퓨터과학 학사 (2022 – 2025)  
+- **한국방송통신대학교** | 컴퓨터과학 학사 (2022 – 2025)
 - **김포대학교** | 호텔조리과 전문학사 (2008 – 2011)
 
 ---
@@ -52,14 +52,12 @@
 
 #### 해외송금 운영 어드민 개발
 - 운영 지원을 위한 관리자 어드민 및 정산·통계 조회 기능 개발
-- 정산·통계 조회 로직 구현, 운영 확인 및 다운로드 기능 개발
 - 원본 트랜잭션 직접 조회 대신 조회 전용 집계 테이블 + 배치 집계로 대량 데이터 환경 성능 저하 최소화
 
 ---
 
 ### 주식회사 구루멘토링 | 웹 개발자/연구원 (2019.07 – 2021.01)
-- 육군 부대 출입통제 시스템 개발 프로젝트 참여  
-  - 현장 요구 반영, 차량 출입 관리 기능 및 장비 연동 로직 구현
+- 육군 부대 출입통제 시스템 개발 프로젝트 참여(현장 요구 반영, 차량 출입 관리 기능 및 장비 연동 로직 구현)
 - 고전번역원 산하 웹사이트 유지보수 및 사용자 기능 개선
 - 공공기관 웹사이트 고도화 및 커스터마이징 개발 수행
 - 정부 보안 가이드라인 기반 소스코드 보안 점검 및 시큐어코딩 적용
@@ -74,24 +72,87 @@
 ---
 
 ## 🛠 Skills
-- **Backend**: Java, Spring Boot, JPA, MyBatis  
-- **DB**: MySQL, MariaDB  
-- **Cache/Infra**: Redis  
-- **Web**: JavaScript, jQuery  
-- **API**: REST API  
+- **Backend**: Java, Spring Boot, JPA, MyBatis
+- **DB**: MySQL, MariaDB (Galera Cluster)
+- **Cache/Infra**: Redis
+- **Web**: JavaScript, jQuery
+- **API**: REST API
 
 ---
 
-## 🧩 Others
-- 장애 대응 및 성능 개선 사항 (정리 예정)
+## 🧩 Incident Response & Performance Improvements
+> 운영 환경에서 발생한 장애를 **원인 분석 → 영향 범위 차단 → 재처리 기준 수립 → 구조 개선**까지 연결해 재발을 줄이는 방식으로 대응했습니다.
+
+### Incident 1) 송금 상태확정·알림 결합 구조로 발생한 배치 연속성 장애
+- **Problem**
+  - 송금 상태 확정(DB 업데이트)과 앱푸시 발송이 단일 루프에서 직렬 결합되어, **푸시 1건 예외가 배치 전체 중단**으로 전파
+- **Impact**
+  - 파트너 완료 건이 내부에 ‘진행 중’으로 잔류 → **상태 불일치 및 CS 리스크 증가**
+- **Action**
+  - 처리 단계를 **[상태 반영] / [푸시 발송]**으로 분리(Separation of Concerns)
+  - **건별 예외 격리**로 장애 영향 국소화
+  - **발송 상태 DB 관리** 적용
+- **Result**
+  - 배치 연속성 확보, 단일 실패가 전체 중단으로 확산되는 구조 제거
 
 ---
 
-## 🙋 Self Introduction (Draft)
-### Strengths
-- 성실과 열정
-- 적극성
+### Incident 2) 송금·인증 트랜잭션 락 경합으로 인한 Galera Deadlock/Lock Wait 및 Stale Connection 연쇄 장애
+- **Problem**
+  - Galera Cluster에서 고경합 UPSERT 구간의 Deadlock/Lock Wait 누적으로 **DB 세션 대기 증가·처리량 급감**
+  - 전사 API 지연/불가로 확산
+- **Impact**
+  - DB 강제 재기동 후에도 WAS Connection Pool에 **Stale Connection** 잔존 → 타임아웃 지속(2차 장애)로 복구 지연
+- **Action**
+  - UPSERT 로직 분해: **존재 확인 후 INSERT/UPDATE 분기**, 중복키 예외 흡수로 경합 완화
+  - 재기동 절차 정립: **DB / WAS / 외부 모듈** 관점에서 복구 순서 및 체크 포인트 표준화
+- **Result**
+  - 락 경합 완화 및 자동 회복력 강화(재기동 후 잔존 커넥션으로 인한 2차 장애 예방)
 
-### Success / Failure Experience
-- 성공: IPO 달성 및 글로벌 투자자 지분율 확보
-- 실패: 2010년 commodity 가격 전망 실패 경험을 통한 의사결정 신중함/유연한 사고 강화
+---
+
+### Incident 3) 대외 연동 트랜잭션 미적용으로 인한 DB 커넥션 병목 및 Read Timeout 장애
+- **Problem**
+  - A 모듈 → B 모듈 환불 요청에서 간헐적 Read Timeout 발생
+  - 은행 처리는 완료되었으나 A 모듈 미수신으로 **환불 데이터 불일치**
+- **Root Cause**
+  - B 모듈 환불 로직의 `@Transactional` 누락으로 DB 접근 단계마다 커넥션을 반납·재획득 → 커넥션 풀 점유 및 대기 증가
+- **Action**
+  - 환불 로직에 **명시적 트랜잭션 적용**(단일 커넥션 공유)
+  - 유사 로직(송금/입금예정 등록 등) 추적 후 동일 패턴 전수 점검·조치
+- **Result**
+  - 병목 제거 및 처리 속도 정상화, 모듈 간 타임아웃/불일치 재발 위험 축소
+
+---
+
+## 🚀 Performance Improvement
+
+### Improvement 1) 스냅샷 기반 앱푸시 예약·발송 지연 및 병목 개선
+- **Problem**
+  - 대량 발송 구간에서 직렬 배치 처리(조회→FCM→업데이트→대기)로 발송 지연 누적
+  - 타겟 데이터 적재 지연까지 겹치며 **정시 발송 실패 / 주기 지연**
+- **Bottleneck**
+  - 단일 스레드 동기 처리 + 강제 대기 + 타겟팅 대량 INSERT 결합
+  - 네트워크 응답 대기 및 DB 커넥션/쿼리 병목으로 처리량 한계 지속
+- **Action**
+  - 전용 스레드풀 기반 **비동기 병렬 발송** 적용
+  - 통계 테이블 기반 타겟팅 / 쿼리 최적화로 적재 지연 완화
+  - 예약 최소 여유시간 기준 설정 및 UI 검증 적용(정시성·누락 방지)
+- **Result**
+  - 발송 처리시간 단축, 정시성 확보, 발송 누락 방지
+
+---
+
+### Improvement 2) 마케팅 통계 테이블 분리 및 이벤트 기반 실시간 동기화 적용
+- **Problem**
+  - 누적 송금 트랜잭션 직접 조회하는 마케팅/통계 쿼리로 **대량 조회 부하·타임아웃 위험**
+  - 핵심 송금 처리 성능에 영향을 줄 수 있는 구조적 리스크 상존
+- **Constraint**
+  - 원본 테이블 의존으로 전체 데이터 기반 마케팅 기능(송금 패턴 분석, 실시간 환율 타겟팅 등) 구현이 부하 제약으로 제한
+- **Action**
+  - 조회 전용 마케팅 통계 테이블 분리
+  - 송금 완료 시점 유저 단위 **이벤트성 즉시 업데이트(실시간 동기화)** 적용
+  - 기존 고객 데이터는 배치로 점진 이관
+- **Result**
+  - 조회 성능 향상, 핵심 트랜잭션 안정성 확보, 데이터 기반 마케팅 기능 확장 기반 마련
+
