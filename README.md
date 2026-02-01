@@ -94,16 +94,16 @@
 
 | Category | Link Name | URL |
 |---|---|---|
-| Incident | [장애 대응 및 개선 사례](https://YOUR-LINK-HERE) | https://YOUR-LINK-HERE |
-| Incident | [장애 대응 1 - 배치 연속성 장애](https://YOUR-LINK-HERE) | https://YOUR-LINK-HERE |
-| Incident | [장애 대응 2 - Galera Deadlock/Lock Wait 및 Stale Connection](https://YOUR-LINK-HERE) | https://YOUR-LINK-HERE |
-| Incident | [장애 대응 3 - 트랜잭션 미적용으로 인한 커넥션 병목](https://YOUR-LINK-HERE) | https://YOUR-LINK-HERE |
-| Improvement | [개선 1 - 앱푸시 예약·발송 병목 개선](https://YOUR-LINK-HERE) | https://YOUR-LINK-HERE |
-| Improvement | [개선 2 - 마케팅 통계 테이블 분리 및 실시간 동기화](https://YOUR-LINK-HERE) | https://YOUR-LINK-HERE |
+| Incident | [장애 대응 및 개선 사례](https://YOUR-LINK-HERE) | [https://YOUR-LINK-HER](https://github.com/wjddydwndi/jeonghojin/wiki) |
+| Incident | [장애 대응 1 - 배치 연속성 장애](https://YOUR-LINK-HERE) |(https://github.com/wjddydwndi/jeonghojin/wiki/%EC%86%A1%EA%B8%88-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%97%B0%EC%86%8D%EC%84%B1-%EB%B3%B4%EC%9E%A5%EC%9D%84-%EC%9C%84%ED%95%9C-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC-%EB%B0%8F-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0) |
+| Incident | [장애 대응 2 - Galera Deadlock/Lock Wait 및 Stale Connection](https://github.com/wjddydwndi/jeonghojin/wiki/Galera-Cluster-Deadlock-%EB%B0%8F-2%EC%B0%A8-%EC%9E%A5%EC%95%A0(Stale-Connection)%EC%97%90-%EB%94%B0%EB%A5%B8-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%A4%91%EB%8B%A8) |
+| Incident | [장애 대응 3 - 트랜잭션 미적용으로 인한 커넥션 병목]([https://YOUR-LINK-HERE](https://github.com/wjddydwndi/jeonghojin/wiki/%EB%8C%80%EC%99%B8-%EC%97%B0%EB%8F%99-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EB%AF%B8%EC%A0%81%EC%9A%A9%EC%97%90-%EB%94%B0%EB%A5%B8-DB-%EC%BB%A4%EB%84%A5%EC%85%98-%EB%B3%91%EB%AA%A9-%EB%B0%8F-%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83-%EC%9E%A5%EC%95%A0-%EC%A1%B0%EC%B9%98))|
+| Improvement | [개선 1 - 앱푸시 예약·발송 병목 개선]([https://YOUR-LINK-HERE](https://github.com/wjddydwndi/jeonghojin/wiki/%EC%95%B1-%ED%91%B8%EC%8B%9C-%EC%98%88%EC%95%BD-%EB%B0%8F-%EB%B0%9C%EC%86%A1-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B0%9C%EC%84%A0)) |
+| Improvement | [개선 2 - 마케팅 통계 테이블 분리 및 실시간 동기화]([https://YOUR-LINK-HERE](https://github.com/wjddydwndi/jeonghojin/wiki/%EB%8D%B0%EC%9D%B4%ED%84%B0-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0--%EB%A7%88%EC%BC%80%ED%8C%85-%ED%86%B5%EA%B3%84-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%B6%84%EB%A6%AC-%EB%B0%8F-%EC%8B%A4%EC%8B%9C%EA%B0%84-%EB%8F%99%EA%B8%B0%ED%99%94-%EC%A0%81%EC%9A%A9))|
 
 ---
 
-## [🧩 장애 대응 및 성능 개선 사례](https://YOUR-LINK-HERE)
+## [🧩 장애 대응 및 성능 개선 사례](https://github.com/wjddydwndi/jeonghojin/wiki)
 
 ### 장애 대응 1) 송금 상태확정·알림 결합 구조로 발생한 배치 연속성 장애
 - **문제**
@@ -143,7 +143,7 @@
 
 ---
 
-## [🚀 성능 개선 사례](https://YOUR-LINK-HERE)
+## [🚀 성능 개선 사례](https://github.com/wjddydwndi/jeonghojin/wiki)
 
 ### 개선 1) 스냅샷 기반 앱푸시 예약·발송 지연 및 병목 개선
 - **문제**
@@ -170,12 +170,3 @@
   - 조회 성능 향상 및 핵심 트랜잭션 안정성 확보, 마케팅 기능 고도화 기반 마련
 
 ---
-
-## 🙋 Self Introduction (Draft)
-### Strengths
-- 성실과 열정
-- 적극성
-
-### Success / Failure Experience
-- 성공: IPO 달성 및 글로벌 투자자 지분율 확보
-- 실패: 2010년 commodity 가격 전망 실패 경험을 통한 의사결정 신중함/유연한 사고 강화
