@@ -7,7 +7,7 @@
 ## 👤 Profile
 - **Year of Birth**: 1992
 - **Gender**: 남성
-- **Contact**: 010-8575-7147
+- **Contact**: wjddydwndi@gmail.com
 
 ---
 
@@ -18,7 +18,7 @@
 ---
 
 ## ⭐ Core Competencies
-- 해외 송금 서비스 개발·운영 경험 기반으로 **송금 트랜잭션 처리 로직 개선**, **대외기관 연동**, **변경사항 반영**
+- 해외 송금 서비스 개발·운영 경험 기반으로 **송금 트랜잭잭션 처리 로직 개선**, **대외기관 연동**, **변경사항 반영**
 - **AML/FDS 룰 기반 필터링**, **한국은행 ORIS 통합한도 연동** 등 규제/정책 변화 대응 기능 구현  
   - 정책 변경 시 룰/상태 기준 보완으로 안정적 반영
 - 장애 발생 시 **원인 분석 → 재처리 기준 수립 → 예외/상태 관리 보완**까지 대응 체계를 정리하고, **재발 방지 중심 개선** 수행
@@ -80,7 +80,21 @@
 
 ---
 
-## 🧩 Incident Response & Performance Improvements
+## 🔗 References
+> 아래 링크는 예시입니다. URL을 실제 문서/위키/포스트 주소로 교체해 사용하세요.
+
+| Category | Link Name | URL |
+|---|---|---|
+| Incident | [Incident Response & Performance Improvements](https://YOUR-LINK-HERE) | https://YOUR-LINK-HERE |
+| Incident | [Incident 1 - Batch Continuity](https://YOUR-LINK-HERE) | https://YOUR-LINK-HERE |
+| Incident | [Incident 2 - Galera Deadlock & Stale Connection](https://YOUR-LINK-HERE) | https://YOUR-LINK-HERE |
+| Incident | [Incident 3 - Transactional Fix (Read Timeout)](https://YOUR-LINK-HERE) | https://YOUR-LINK-HERE |
+| Improvement | [Improvement 1 - Push Scheduling Bottleneck](https://YOUR-LINK-HERE) | https://YOUR-LINK-HERE |
+| Improvement | [Improvement 2 - Marketing Stats Table & Event Sync](https://YOUR-LINK-HERE) | https://YOUR-LINK-HERE |
+
+---
+
+## [🧩 Incident Response & Performance Improvements](https://YOUR-LINK-HERE)
 > 운영 환경에서 발생한 장애를 **원인 분석 → 영향 범위 차단 → 재처리 기준 수립 → 구조 개선**까지 연결해 재발을 줄이는 방식으로 대응했습니다.
 
 ### Incident 1) 송금 상태확정·알림 결합 구조로 발생한 배치 연속성 장애
@@ -95,8 +109,6 @@
 - **Result**
   - 배치 연속성 확보, 단일 실패가 전체 중단으로 확산되는 구조 제거
 
----
-
 ### Incident 2) 송금·인증 트랜잭션 락 경합으로 인한 Galera Deadlock/Lock Wait 및 Stale Connection 연쇄 장애
 - **Problem**
   - Galera Cluster에서 고경합 UPSERT 구간의 Deadlock/Lock Wait 누적으로 **DB 세션 대기 증가·처리량 급감**
@@ -108,8 +120,6 @@
   - 재기동 절차 정립: **DB / WAS / 외부 모듈** 관점에서 복구 순서 및 체크 포인트 표준화
 - **Result**
   - 락 경합 완화 및 자동 회복력 강화(재기동 후 잔존 커넥션으로 인한 2차 장애 예방)
-
----
 
 ### Incident 3) 대외 연동 트랜잭션 미적용으로 인한 DB 커넥션 병목 및 Read Timeout 장애
 - **Problem**
@@ -125,7 +135,7 @@
 
 ---
 
-## 🚀 Performance Improvement
+## [🚀 Performance Improvement](https://YOUR-LINK-HERE)
 
 ### Improvement 1) 스냅샷 기반 앱푸시 예약·발송 지연 및 병목 개선
 - **Problem**
@@ -141,8 +151,6 @@
 - **Result**
   - 발송 처리시간 단축, 정시성 확보, 발송 누락 방지
 
----
-
 ### Improvement 2) 마케팅 통계 테이블 분리 및 이벤트 기반 실시간 동기화 적용
 - **Problem**
   - 누적 송금 트랜잭션 직접 조회하는 마케팅/통계 쿼리로 **대량 조회 부하·타임아웃 위험**
@@ -153,6 +161,3 @@
   - 조회 전용 마케팅 통계 테이블 분리
   - 송금 완료 시점 유저 단위 **이벤트성 즉시 업데이트(실시간 동기화)** 적용
   - 기존 고객 데이터는 배치로 점진 이관
-- **Result**
-  - 조회 성능 향상, 핵심 트랜잭션 안정성 확보, 데이터 기반 마케팅 기능 확장 기반 마련
-
